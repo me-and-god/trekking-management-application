@@ -1,0 +1,22 @@
+# Virtual environment
+PrVenv/
+
+# Python caching & artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables (secret files)
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# OS and IDE config
+.DS_Store
+.vscode/
+.idea/
