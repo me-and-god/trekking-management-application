@@ -6,11 +6,15 @@ import locationIcon from "../public/locationIcon.png";
 import icon from "../public/icon.png";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, ChartNoAxesColumn, Dot, MoveRight, Play, Search, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, ChartNoAxesColumn, ChartNoAxesColumnIncreasing, Clock3, Dot, Heart, Landmark, MapPin, MoveRight, Play, Search, UserRoundGroup, Users } from "lucide-react";
+import TreksLocation from "@/components/landingpage/TreksLocation";
+
 
 
 
 export default async function Home() {
+
+
 
   return (
 <div className="relative flex flex-col h-screen">
@@ -118,10 +122,10 @@ export default async function Home() {
 
 
     {/* sections */}
-    <div className="flex flex-col">
+    <div className="flex flex-row gap-2 items-center justify-between mt-20">
       <div className="w-[25%] flex flex-col gap-3 mt-10 px-10">
 
-        <h1 className="text-amber-600 font-semibold">FEATURED TREKS </h1>
+        <h1 className="text-amber-500 font-semibold">FEATURED TREKS </h1>
 
         <div  className="flex flex-col text-black text-4xl font-extrabold">
           <h1>Discover Our</h1>
@@ -138,9 +142,9 @@ export default async function Home() {
       </div>
 
 
-      <div className="w-[75%]">
         {/* locations sections */}
-      </div>
+        <TreksLocation/>
+
     </div>
   </div>
 </div>
