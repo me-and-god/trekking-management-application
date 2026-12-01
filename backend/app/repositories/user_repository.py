@@ -5,7 +5,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.user import User
 from app.schemas.auth import TrekkerRegister
-from app.core.auth.security import hash_password
+from app.core.auth.dependencies import hash_password
+
 
 
 

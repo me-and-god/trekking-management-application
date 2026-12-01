@@ -29,7 +29,10 @@ class TrekkerLogin(BaseModel):
     password: str
 
     
-
+class LoginResponse(BaseModel):
+    user: UserResponse
+    access_token: str
+    token_type: str
 
 class UserResponse(BaseModel):
     name: str
