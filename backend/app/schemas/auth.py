@@ -23,6 +23,13 @@ class TrekkerRegister(BaseModel):
 
 
 
+# login schemas 
+class TrekkerLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+    
+
 
 class UserResponse(BaseModel):
     name: str

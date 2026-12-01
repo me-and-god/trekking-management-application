@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.schemas.auth import TrekkerRegister, UserResponse
+from app.schemas.auth import TrekkerLogin, TrekkerRegister, UserResponse
 from app.core.engine import get_db
-from app.services.auth_service import Service_UserRegister
+from app.services.auth_service import Service_UserLogin, Service_UserRegister
 
 auth = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -25,5 +25,8 @@ async def Register(
 
 # user login
 @auth.post("/login", response_model=UserResponse)
-async def Login():
-        return
+async def Login(LoginData: TrekkerLogin,  session: AsyncSession = Depends(get_db)):
+
+        user =  await Service_UserLogin(LoginData, session)
+
+        return user

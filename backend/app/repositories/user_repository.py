@@ -12,10 +12,10 @@ from app.core.auth.security import hash_password
 # to check user exist in the database
 async def userCheck(email: str, session: AsyncSession):
 
-    statement = select(User.id).where(User.email == email)
+    statement = select(User).where(User.email == email)
 
     result = await session.execute(statement)
-    return result.scalar_one_or_none() is not None
+    return result.scalar_one_or_none() 
 
 
 
