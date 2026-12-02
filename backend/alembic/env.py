@@ -9,6 +9,7 @@ from alembic import context
 
 from app.core.base import Base
 from app.models.user import User
+from app.models.trek import Trek, TrekRoute, TrekStaffAssignment
 # Import your new model here so Alembic autogenerate detects it, e.g.:
 # from app.models.exp import Exp
 

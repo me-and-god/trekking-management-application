@@ -26,3 +26,6 @@ class User(Base):
     updated_at      : Mapped[DateTime]  = mapped_column(DateTime, nullable=False)
 
 
+
+
+
