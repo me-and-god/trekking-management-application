@@ -17,7 +17,7 @@ async def Service_UserRegister( data: TrekkerRegister , session: AsyncSession):
 
 
     # first check before the register if same email another user exists
-    exist = userCheck(
+    exist = await userCheck(
         email= data.email, 
         session=session
         )

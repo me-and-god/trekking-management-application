@@ -3,8 +3,8 @@ from enum import Enum
 
 from pwdlib import PasswordHash
 
-from backend.app.core.auth.o_auth import get_current_user
-from backend.app.models.user import User
+from app.core.auth.o_auth import get_current_user
+from app.models.user import User
 Hasher = PasswordHash.recommended()
 
 
