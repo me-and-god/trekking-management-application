@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routers.admin import admin_router
+from app.routers.admin.trekRoute import admin_router
 from app.routers.auth import auth
 
 

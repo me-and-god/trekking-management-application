@@ -40,3 +40,21 @@ class TrekRouteResponse(BaseModel):
     updated_at      : datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+
+class TrekRoutePagination(BaseModel):
+    name        : str | None = None
+    difficulty  : str | None = None
+    location    : str | None = None
+    page        : int = 1
+    limit       : int = 5
+
+
+class TrekPaginateResponse(BaseModel):
+    items   : list[TrekRouteResponse]
+    total   : int
+    page    : int
+    limit   : int
+    pages   : int
+
