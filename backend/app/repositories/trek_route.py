@@ -11,7 +11,7 @@ from app.schemas.trek_route import TrekRouteCreate, TrekRoutePagination, TrekRou
 
 
 # check route if already exists
-async def Repo_TrekCheck(TrekName: str, TrekLocation: str, session):
+async def Repo_TrekRouteCheck(TrekName: str, TrekLocation: str, session):
     stmt = select(TrekRoute).where(
         TrekRoute.name.ilike(TrekName),
         TrekRoute.location.ilike(TrekLocation)

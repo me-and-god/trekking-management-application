@@ -6,11 +6,11 @@ from app.core.auth.o_auth import get_current_user
 from app.core.engine import get_db
 from app.models.user import User
 from app.core.auth.dependencies import require_admin
-from app.services.Trek import Service_GetRouteById, Service_Pagination, Service_UpdateRoute, Service_createRoute
-from app.repositories.trek_repo import Repo_AllRoutes, Repo_DeleteRoute, Repo_GetRouteById, Repo_PaginateRoute, Repo_UpdateRoute
+from app.services.trek_route import Service_GetRouteById, Service_Pagination, Service_UpdateRoute, Service_createRoute
+from app.repositories.trek_route import Repo_AllRoutes, Repo_DeleteRoute, Repo_GetRouteById, Repo_PaginateRoute, Repo_UpdateRoute
 
 
-admin_router = APIRouter(prefix="/admin/routes", tags=["admin"])
+admin_router = APIRouter(prefix="/admin/routes", tags=["Trek Routes"])
 
 
 #  """Endpoint for trek route create accessed only by admin"""

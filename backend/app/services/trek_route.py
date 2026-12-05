@@ -4,7 +4,7 @@ import uuid
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.repositories.trek_repo import Repo_GetRouteById, Repo_PaginateRoute, Repo_TrekCheck, Repo_UpdateRoute, Repo_createRoute
+from app.repositories.trek_route import Repo_GetRouteById, Repo_PaginateRoute,  Repo_TrekRouteCheck, Repo_UpdateRoute, Repo_createRoute
 from app.schemas.trek_route import TrekRouteCreate, TrekRoutePagination, TrekRouteUpdate
 from app.models.trek import TrekRoute
 
@@ -12,7 +12,7 @@ from app.models.trek import TrekRoute
 # create new trek route
 async def Service_createRoute(TrekData: TrekRouteCreate, session: AsyncSession):
 
-    exist = await Repo_TrekCheck(
+    exist = await Repo_TrekRouteCheck(
         TrekName=TrekRouteCreate.name, 
         TrekLocation=TrekRouteCreate.location, 
         session=session

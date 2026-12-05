@@ -4,7 +4,7 @@ import uuid
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic import BaseModel, model_validator
 
-from backend.app.models.trek import Status
+from app.models.trek import Status
 
 
 class TrekCreate(BaseModel):
