@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -21,7 +22,7 @@ async def userCheck(email: str, session: AsyncSession):
 
 
 # to register a new user to the database
-async def userRegister(UserData: TrekkerRegister, session: AsyncSession):
+async def userRegister(UserData, session: AsyncSession):
 
     hash = hash_password(UserData.password)
 
@@ -34,9 +35,21 @@ async def userRegister(UserData: TrekkerRegister, session: AsyncSession):
                 updated_at=datetime.now()
                 )
 
-    session.add(user)
+    async with session.begin():
+        try:
+            session.add(user)
 
-    await session.commit()
-    await session.refresh(user)
+            await session.commit()
+            await session.refresh(user)
 
-    return user
+            return user
+
+        except HTTPException:
+            raise
+
+
+
+
+
+
+

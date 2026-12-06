@@ -4,7 +4,7 @@ import uuid
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.repositories.trek_route import Repo_GetRouteById, Repo_PaginateRoute,  Repo_TrekRouteCheck, Repo_UpdateRoute, Repo_createRoute
+from backend.app.repositories.admin.trek_route import Repo_GetRouteById, Repo_PaginateRoute,  Repo_TrekRouteCheck, Repo_UpdateRoute, Repo_createRoute
 from app.schemas.trek_route import TrekRouteCreate, TrekRoutePagination, TrekRouteUpdate
 from app.models.trek import TrekRoute
 

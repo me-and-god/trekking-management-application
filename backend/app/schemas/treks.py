@@ -12,7 +12,7 @@ class TrekCreate(BaseModel):
     start_date: date
     end_date: date
     capacity: int = Field(ge=0)
-    status: Status
+    status: Status = Status.PENDING
 
     model_config = ConfigDict(extra="forbid")
 

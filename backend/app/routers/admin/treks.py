@@ -4,8 +4,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.schemas.treks import TrekCreate, TrekResponse, TrekUpdate
 from app.core.auth.dependencies import require_admin
 from app.core.engine import get_db
-from app.services.treks import Service_TrekById, Service_TrekCreate, Service_TrekDelete, Service_TrekUpdate
-from app.repositories.treks import Repo_TrekList
+from backend.app.services.admin.treks import Service_TrekById, Service_TrekCreate, Service_TrekDelete, Service_TrekUpdate
+from backend.app.repositories.admin.treks import Repo_TrekList
 
 
 

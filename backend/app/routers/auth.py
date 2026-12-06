@@ -18,7 +18,6 @@ async def Register(
 
         user = await Service_UserRegister(userData, session)
 
-    
         return user
 
 

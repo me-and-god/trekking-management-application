@@ -4,7 +4,7 @@ from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.treks import TrekCreate, TrekUpdate
-from app.repositories.treks import Repo_CheckTrek, Repo_TrekById, Repo_TrekCreate, Repo_TrekDelete, Repo_TrekUpdate
+from backend.app.repositories.admin.treks import Repo_CheckTrek, Repo_TrekById, Repo_TrekCreate, Repo_TrekDelete, Repo_TrekUpdate
 
 
 async def Service_TrekCreate( TrekData: TrekCreate, session: AsyncSession):

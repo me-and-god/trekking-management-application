@@ -6,8 +6,8 @@ from app.core.auth.o_auth import get_current_user
 from app.core.engine import get_db
 from app.models.user import User
 from app.core.auth.dependencies import require_admin
-from app.services.trek_route import Service_GetRouteById, Service_Pagination, Service_UpdateRoute, Service_createRoute
-from app.repositories.trek_route import Repo_AllRoutes, Repo_DeleteRoute, Repo_GetRouteById, Repo_PaginateRoute, Repo_UpdateRoute
+from backend.app.services.admin.trek_route import Service_GetRouteById, Service_Pagination, Service_UpdateRoute, Service_createRoute
+from backend.app.repositories.admin.trek_route import Repo_AllRoutes, Repo_DeleteRoute, Repo_GetRouteById, Repo_PaginateRoute, Repo_UpdateRoute
 
 
 admin_router = APIRouter(prefix="/admin/routes", tags=["Trek Routes"])
