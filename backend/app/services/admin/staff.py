@@ -3,9 +3,9 @@ import uuid
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.app.repositories.admin.staff import Repo_AllStaff, Repo_StaffDetail, Repo_UpdateStaff
-from backend.app.repositories.user_repository import userCheck, userRegister
-from backend.app.schemas.staff import StaffRegister, StaffUpdate
+from app.repositories.admin.staff import Repo_AllStaff, Repo_StaffDetail, Repo_StatusChange, Repo_UpdateStaff
+from app.repositories.user_repository import userCheck, userRegister
+from app.schemas.staff import StaffRegister, StaffUpdate
 
 
 # register new staff
@@ -93,4 +93,26 @@ async def Service_UpdateStaff(staff_id: str, UpdateData: StaffUpdate, session: A
     return updated_staff
 
 
-    
+
+# status change staff
+async def Service_StatusChange(
+        staff_id: str,
+        session: AsyncSession
+    ):
+
+    try: 
+        staff_uuid = uuid.UUID(staff_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=400, 
+            detail="Invalid id format"
+            )
+
+    staff_check = await Repo_StaffDetail(staff_uuid, session)
+    if not staff_check:
+        raise HTTPException(status_code=404, detail="No staff using this Id")
+
+
+    status_change = await Repo_StatusChange(staff_uuid, session)    
+
+    return status_change

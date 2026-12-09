@@ -4,8 +4,8 @@ from fastapi import HTTPException
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import  AsyncSession
 
-from backend.app.models.user import User, UserRole
-from backend.app.schemas.staff import StaffUpdate
+from app.models.user import User, UserRole
+from app.schemas.staff import StaffUpdate
 
 
 async def Repo_AllStaff(session: AsyncSession):
@@ -14,6 +14,7 @@ async def Repo_AllStaff(session: AsyncSession):
     result = await session.execute(stmt)
 
     return result.scalars().all()
+
 
 
 
@@ -52,4 +53,31 @@ async def Repo_UpdateStaff(staff_id: uuid.UUID,UpdateData: StaffUpdate, session:
         except HTTPException:
             raise
 
-        
+
+
+
+
+async def Repo_StatusChange(staff_id: uuid.UUID,session: AsyncSession):
+
+    stmt = (
+        update(User)
+        .where(
+            User.id == staff_id
+        )
+        .values(
+            is_active=~User.is_active
+        )
+        .returning(User)
+    )
+
+
+    async with session.begin():
+        try:
+            result = await session.execute(stmt)
+            return result.scalar_one()
+        except HTTPException:
+            raise
+
+
+
+

@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.staff import StaffRegister, StaffResponse, StaffUpdate
 from app.core.engine import get_db
-from backend.app.services.admin.staff import Service_CreateStaff, Service_ListStaff, Service_StaffDetail, Service_UpdateStaff
+from app.services.admin.staff import Service_CreateStaff, Service_ListStaff, Service_StaffDetail, Service_StatusChange, Service_UpdateStaff
 from core.auth.dependencies import require_admin
 
 staff_profile_router = APIRouter(
@@ -82,3 +82,22 @@ async def UpdateStaff(
 
 
 
+
+
+# activate/deactivate staff
+@staff_profile_router.patch(
+    "/{staff_id}",
+    response_model=StaffResponse,
+    dependencies=[Depends(require_admin)]
+)
+async def DeacStaff(
+    staff_id:  str,
+    session: AsyncSession = Depends(get_db)
+):
+
+    status_change = await Service_StatusChange(
+        staff_id,
+        session
+    )
+
+    return status_change
