@@ -12,10 +12,14 @@ from backend.app.models.trek import TrekStaffAssignment
 # assign staff
 async def Repo_StaffAssign(trek_uuid: uuid.UUID, staff_uuid: uuid.UUID, session:AsyncSession):
 
-    stmt = insert(TrekStaffAssignment).values(
-        trek_id = trek_uuid,
-        staff_uuid = staff_uuid
-    ).returning(TrekStaffAssignment)
+    stmt = (
+            insert(TrekStaffAssignment)
+            .values(
+            trek_id = trek_uuid,
+            staff_uuid = staff_uuid
+            )
+            .returning(TrekStaffAssignment)
+        )
 
     async with session.begin():
         try:
@@ -37,7 +41,6 @@ async def Repo_staffAssigned(trek_uuid: uuid.UUID, session: AsyncSession):
     )
 
     result = await session.execute(stmt)
-
     return result.scalars().all()
 
 
